@@ -1,0 +1,12 @@
+# Copy this file to application-local.yml for local development.
+# application-local.yml is git-ignored and should NEVER be committed.
+#
+# Run the app with the local profile:
+#   mvn spring-boot:run -Dspring-boot.run.profiles=local
+#
+# Or set the environment variable directly:
+#   $env:MASTER_KEY="your-local-dev-secret"; mvn spring-boot:run
+
+app:
+  api-key:
+    master-key: master-secret-change-in-production

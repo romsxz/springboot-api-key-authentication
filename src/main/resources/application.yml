@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: springboot-api-key-authentication
+
+  datasource:
+    url: jdbc:h2:mem:apikeydb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+
+# Springdoc / Swagger UI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+
+# Application-level API key settings
+app:
+  api-key:
+    header-name: X-API-Key
+    # Master key used to manage (create/revoke) API keys.
+    # Set the MASTER_KEY environment variable before starting the app.
+    # For local development, copy application-local.yml.example to application-local.yml
+    master-key: ${MASTER_KEY}
